@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Новогоднее поздравление для Сони</title>
+
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <canvas id="snow"></canvas>
+
+    <main class="main-content">
+
+        <div class="top-label">
+            ✦ ОСОБЕННАЯ НОЧЬ ✦
+        </div>
+
+        <h1>
+            С Новым годом,<br>
+            <span>Соня!</span>
+        </h1>
+
+        <p class="subtitle">
+            В эту волшебную ночь для тебя приготовлено
+            кое-что особенное...
+        </p>
+
+        <button class="gift-button" id="giftButton">
+            <span>🎁</span>
+            Открыть подарок
+        </button>
+
+        <div class="music-control">
+            <button id="musicButton">
+                ♫ Включить музыку
+            </button>
+        </div>
+
+        <audio id="backgroundMusic" loop>
+            <source src="static/music.mp3" type="audio/mpeg">
+        </audio>
+
+    </main>
+
+    <div class="modal" id="giftModal">
+
+        <div class="modal-content">
+
+            <button class="close-button" id="closeModal">
+                ×
+            </button>
+
+            <div class="modal-icon">🎄</div>
+
+            <h2>С Новым 2027 годом, Соня!</h2>
+
+            <p>
+                Пусть этот год принесёт тебе огромное
+                количество счастливых моментов,
+                искренних улыбок и приятных сюрпризов.
+            </p>
+
+            <p>
+                Желаю, чтобы впереди тебя ждали только хорошие перемены,
+                интересные открытия и моменты, которые захочется сохранить в памяти навсегда.
+                Пусть всё задуманное обязательно получится!
+            </p>
+
+            <p class="final-message">
+                Счастья, любви и настоящего волшебства! ❤️
+            </p>
+
+            <div class="stars">✦ ✧ ✦</div>
+
+        </div>
+
+    </div>
+
+    <script src="static/script.js"></script>
+
+</body>
+</html>

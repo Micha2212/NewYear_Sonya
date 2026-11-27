@@ -1,0 +1,311 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    background: #071326;
+    color: white;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(3, 10, 25, 0.12),
+            rgba(3, 10, 25, 0.25)
+        ),
+        url("/static/background.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    animation: backgroundAppear 2s ease,
+               nightGlow 8s ease-in-out infinite;
+}
+
+@keyframes backgroundAppear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes nightGlow {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.06);
+    }
+}
+
+.main-content {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 45px 20px 30px;
+    text-align: center;
+}
+
+.top-label {
+    color: #f5dba0;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+
+    text-shadow: 0 0 15px rgba(255, 215, 140, 0.5);
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1.15;
+    font-weight: normal;
+    color: #fff4dc;
+
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(255, 220, 160, 0.25);
+}
+
+h1 span {
+    color: #f5d18a;
+    font-style: italic;
+}
+
+.subtitle {
+    max-width: 500px;
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #fff5e4;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.gift-button {
+    margin-top: 30px;
+    padding: 15px 32px;
+
+    border: 1px solid rgba(255, 222, 165, 0.8);
+    border-radius: 40px;
+
+    background: rgba(25, 35, 48, 0.75);
+    color: #ffe5ad;
+    font-size: 17px;
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.gift-button span {
+    margin-right: 8px;
+}
+
+.gift-button:hover {
+    background: rgba(116, 74, 39, 0.85);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(255, 203, 112, 0.2);
+}
+
+.music-control {
+    position: fixed;
+    z-index: 5;
+    bottom: 25px;
+    right: 25px;
+}
+
+.music-control button {
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 224, 175, 0.6);
+    border-radius: 30px;
+
+    background: rgba(8, 20, 38, 0.8);
+    color: #ffe6b7;
+    cursor: pointer;
+    font-size: 14px;
+
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+}
+
+.music-control button:hover {
+    background: rgba(100, 75, 43, 0.9);
+}
+
+/* Окно поздравления */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(2, 8, 20, 0.78);
+    backdrop-filter: blur(8px);
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 570px;
+    padding: 45px 35px;
+
+    border: 1px solid rgba(239, 199, 125, 0.65);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(23, 39, 59, 0.98),
+        rgba(8, 20, 37, 0.98)
+    );
+
+    text-align: center;
+    box-shadow: 0 0 60px rgba(222, 174, 94, 0.15);
+    animation: modalAppear 0.6s ease;
+}
+
+.modal-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    color: #f5d18a;
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.modal-content p {
+    color: #f2e8d8;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.modal-content .final-message {
+    color: #f5d18a;
+    font-style: italic;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.stars {
+    color: #f5d18a;
+    font-size: 24px;
+    letter-spacing: 10px;
+    margin-top: 20px;
+}
+
+/* Снег */
+
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 600px) {
+    .background {
+        background-position: center center;
+    }
+
+    .main-content {
+        padding-top: 55px;
+    }
+
+    .top-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        max-width: 330px;
+    }
+
+    .gift-button {
+        font-size: 15px;
+    }
+
+    .modal-content {
+        padding: 40px 22px;
+    }
+
+    .modal-content h2 {
+        font-size: 23px;
+    }
+
+    .modal-content p {
+        font-size: 15px;
+    }
+
+    .music-control {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
