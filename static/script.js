@@ -9,6 +9,11 @@ const closeModal = document.getElementById("closeModal");
 
 giftButton.addEventListener("click", () => {
     giftModal.classList.add("active");
+
+    // На телефоне запускаем музыку именно при открытии подарка
+    if (isMobile) {
+        startMusic();
+    }
 });
 
 closeModal.addEventListener("click", () => {
@@ -34,7 +39,6 @@ document.addEventListener("keydown", (event) => {
 
 const music = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
-const giftButton = document.getElementById("giftButton");
 
 let musicPlaying = false;
 
@@ -49,49 +53,27 @@ async function startMusic() {
         musicPlaying = true;
         musicButton.textContent = "♫ Выключить музыку";
 
-        document.removeEventListener("pointerdown", firstInteraction);
-        document.removeEventListener("keydown", firstInteraction);
-
     } catch (error) {
         console.error("Ошибка воспроизведения музыки:", error);
     }
 }
 
-function firstInteraction(event) {
-    if (isMobile) {
-        // На телефоне запускаем музыку только кнопкой подарка
-        if (!event.target.closest("#giftButton")) return;
-    } else {
-        // На компьютере сохраняем прежнее поведение
-        if (event.target.closest("#musicButton")) return;
-    }
-
-    startMusic();
-}
-
-document.addEventListener("pointerdown", firstInteraction);
-document.addEventListener("keydown", firstInteraction);
-
-// Ручное управление музыкой кнопкой
-musicButton.addEventListener("click", async () => {
-    if (!musicPlaying) {
-        await startMusic();
-    } else {
-        music.pause();
-        musicPlaying = false;
-        musicButton.textContent = "♫ Включить музыку";
-    }
-});
-// Запуск музыки при первом взаимодействии с открыткой
+// На компьютере сохраняем прежний запуск при первом взаимодействии
 function firstInteraction(event) {
     if (event.target.closest("#musicButton")) return;
+
     startMusic();
+
+    document.removeEventListener("pointerdown", firstInteraction);
+    document.removeEventListener("keydown", firstInteraction);
 }
 
-document.addEventListener("pointerdown", firstInteraction);
-document.addEventListener("keydown", firstInteraction);
+if (!isMobile) {
+    document.addEventListener("pointerdown", firstInteraction);
+    document.addEventListener("keydown", firstInteraction);
+}
 
-// Ручное управление музыкой кнопкой
+// Ручное управление музыкой — без изменений
 musicButton.addEventListener("click", async () => {
     if (!musicPlaying) {
         await startMusic();
