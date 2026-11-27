@@ -7,32 +7,6 @@ const giftButton = document.getElementById("giftButton");
 const giftModal = document.getElementById("giftModal");
 const closeModal = document.getElementById("closeModal");
 
-giftButton.addEventListener("click", () => {
-    giftModal.classList.add("active");
-
-    // На телефоне запускаем музыку именно при открытии подарка
-    if (isMobile) {
-        startMusic();
-    }
-});
-
-closeModal.addEventListener("click", () => {
-    giftModal.classList.remove("active");
-});
-
-giftModal.addEventListener("click", (event) => {
-    if (event.target === giftModal) {
-        giftModal.classList.remove("active");
-    }
-});
-
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        giftModal.classList.remove("active");
-    }
-});
-
-
 // =====================================
 // 2. МУЗЫКАЛЬНОЕ СОПРОВОЖДЕНИЕ
 // =====================================
@@ -58,7 +32,39 @@ async function startMusic() {
     }
 }
 
-// На компьютере сохраняем прежний запуск при первом взаимодействии
+// =====================================
+// 3. КНОПКА ОТКРЫТИЯ ПОДАРКА
+// =====================================
+
+giftButton.addEventListener("click", () => {
+    giftModal.classList.add("active");
+
+    // На телефоне музыка запускается при открытии подарка
+    if (isMobile) {
+        startMusic();
+    }
+});
+
+closeModal.addEventListener("click", () => {
+    giftModal.classList.remove("active");
+});
+
+giftModal.addEventListener("click", (event) => {
+    if (event.target === giftModal) {
+        giftModal.classList.remove("active");
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        giftModal.classList.remove("active");
+    }
+});
+
+// =====================================
+// 4. ЗАПУСК МУЗЫКИ НА КОМПЬЮТЕРЕ
+// =====================================
+
 function firstInteraction(event) {
     if (event.target.closest("#musicButton")) return;
 
@@ -73,20 +79,23 @@ if (!isMobile) {
     document.addEventListener("keydown", firstInteraction);
 }
 
-// Ручное управление музыкой — без изменений
+// =====================================
+// 5. РУЧНОЕ УПРАВЛЕНИЕ МУЗЫКОЙ
+// =====================================
+
 musicButton.addEventListener("click", async () => {
     if (!musicPlaying) {
         await startMusic();
     } else {
         music.pause();
+
         musicPlaying = false;
         musicButton.textContent = "♫ Включить музыку";
     }
 });
 
-
 // =====================================
-// 3. КРАСИВЫЙ АНИМИРОВАННЫЙ СНЕГОПАД
+// 6. КРАСИВЫЙ АНИМИРОВАННЫЙ СНЕГОПАД
 // =====================================
 
 const canvas = document.getElementById("snow");
