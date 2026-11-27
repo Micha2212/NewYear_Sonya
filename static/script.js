@@ -34,8 +34,11 @@ document.addEventListener("keydown", (event) => {
 
 const music = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
+const giftButton = document.getElementById("giftButton");
 
 let musicPlaying = false;
+
+const isMobile = window.matchMedia("(pointer: coarse)").matches;
 
 async function startMusic() {
     if (musicPlaying) return;
@@ -54,6 +57,31 @@ async function startMusic() {
     }
 }
 
+function firstInteraction(event) {
+    if (isMobile) {
+        // На телефоне запускаем музыку только кнопкой подарка
+        if (!event.target.closest("#giftButton")) return;
+    } else {
+        // На компьютере сохраняем прежнее поведение
+        if (event.target.closest("#musicButton")) return;
+    }
+
+    startMusic();
+}
+
+document.addEventListener("pointerdown", firstInteraction);
+document.addEventListener("keydown", firstInteraction);
+
+// Ручное управление музыкой кнопкой
+musicButton.addEventListener("click", async () => {
+    if (!musicPlaying) {
+        await startMusic();
+    } else {
+        music.pause();
+        musicPlaying = false;
+        musicButton.textContent = "♫ Включить музыку";
+    }
+});
 // Запуск музыки при первом взаимодействии с открыткой
 function firstInteraction(event) {
     if (event.target.closest("#musicButton")) return;
